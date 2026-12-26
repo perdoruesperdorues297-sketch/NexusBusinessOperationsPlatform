@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block crumb %}REPORTS{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><div><div class="eyebrow">BUSINESS INTELLIGENCE / 01</div><h1>Reports & insights<em>.</em></h1><p class="subheading">A practical summary of recorded business activity.</p></div><a class="button button-outline" href="{{ url_for('main.export_orders') }}">Export orders CSV <span>↓</span></a></div>
+<div class="report-summary">
+<div class="report-stat"><span>ORDER VALUE</span><b>€{{ "{:,.2f}".format(totals.sales) }}</b><small>Excluding cancelled orders</small></div>
+<div class="report-stat"><span>PAYMENTS COLLECTED</span><b>€{{ "{:,.2f}".format(totals.collected) }}</b><small>Recorded incoming payments</small></div>
+<div class="report-stat"><span>RECORDED EXPENSES</span><b>€{{ "{:,.2f}".format(totals.expenses) }}</b><small>All recorded expense entries</small></div>
+</div>
+<div class="content-grid">
+<section class="panel panel-wide"><div class="panel-heading"><div><div class="eyebrow">PERIODIC PERFORMANCE / 02</div><h2>Monthly sales</h2></div><span class="small muted">Last 12 active months</span></div>
+{% if monthly %}<div class="table-wrap"><table><thead><tr><th>MONTH</th><th class="align-right">ORDERS</th><th class="align-right">ORDER VALUE</th></tr></thead><tbody>{% for r in monthly %}<tr><td><b>{{ r.month }}</b></td><td class="align-right">{{ r.orders }}</td><td class="align-right amount">€{{ "{:,.2f}".format(r.sales) }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><b>No sales data yet</b><p>Monthly performance will appear after you record orders.</p></div>{% endif %}
+</section>
+<section class="panel panel-side"><div class="panel-heading"><div><div class="eyebrow">PRODUCT MIX / 03</div><h2>By category</h2></div></div>
+{% if category %}<div class="category-list">{% for r in category %}<div class="category-item"><div><b>{{ r.category }}</b><span>€{{ "{:,.2f}".format(r.total) }}</span></div><div class="category-track"><i style="width: {{ (r.total / category[0].total * 100) if category[0].total else 0 }}%"></i></div></div>{% endfor %}</div>{% else %}<div class="empty-small"><b>No category data yet</b><p>Product sales will be grouped here.</p></div>{% endif %}
+</section>
+</div>
+<div class="report-footnote"><b>Reading the numbers</b><p>Order value is calculated from order line items. Payments collected are cash receipts recorded against invoices. These are different measures: an order can be recorded before its invoice is paid. This report is an operational summary, not a statutory financial statement.</p></div>
+{% endblock %}

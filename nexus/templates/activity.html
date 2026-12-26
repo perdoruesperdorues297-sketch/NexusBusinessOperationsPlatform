@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Activity log{% endblock %}
+{% block crumb %}ACTIVITY LOG{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><div><div class="eyebrow">WORKSPACE / CHANGE HISTORY</div><h1>Activity log<em>.</em></h1><p class="subheading">A recent record of actions taken in this workspace.</p></div></div>
+<div class="panel"><div class="list-toolbar"><div class="record-count"><b>{{ rows|length }}</b> recent events</div><span class="small muted">Showing the latest 100 entries</span></div>
+{% if rows %}<div class="table-wrap"><table><thead><tr><th>TIME</th><th>USER</th><th>ACTION</th><th>AREA</th><th>DETAILS</th></tr></thead><tbody>{% for r in rows %}<tr><td class="mono muted">{{ r.created_at }}</td><td>{{ r.user_name or 'System' }}</td><td><b>{{ r.action }}</b></td><td class="muted">{{ r.entity|title }}</td><td>{{ r.details or '—' }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><b>No activity recorded</b><p>Changes made in Nexus will appear here.</p></div>{% endif %}
+</div>
+{% endblock %}

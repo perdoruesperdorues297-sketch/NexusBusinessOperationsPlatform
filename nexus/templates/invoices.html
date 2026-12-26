@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Invoices{% endblock %}
+{% block crumb %}INVOICES{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><div><div class="eyebrow">FINANCE / RECEIVABLES</div><h1>Invoices<em>.</em></h1><p class="subheading">Track issued invoices and record incoming payments.</p></div></div>
+<div class="panel"><div class="list-toolbar"><div class="record-count"><b>{{ rows|length }}</b> invoices</div><span class="muted small">Payments update invoice balances automatically.</span></div>
+{% if rows %}<div class="table-wrap"><table><thead><tr><th>INVOICE</th><th>CUSTOMER</th><th>ISSUED</th><th>DUE</th><th>STATUS</th><th class="align-right">TOTAL</th><th class="align-right">BALANCE</th></tr></thead><tbody>
+{% for r in rows %}<tr><td><b class="mono">{{ r.invoice_number }}</b></td><td>{{ r.customer }}</td><td class="muted">{{ r.issue_date }}</td><td class="muted">{{ r.due_date }}</td><td><span class="status status-{{ r.status|lower|replace(' ','-') }}">{{ r.status }}</span></td><td class="align-right amount">€{{ "%.2f"|format(r.total) }}</td><td class="align-right amount">€{{ "%.2f"|format(r.total-r.paid) }}</td></tr>
+<tr class="payment-row"><td colspan="7"><form method="post" action="{{ url_for('main.invoice_payment',invoice_id=r.id) }}" class="inline-payment"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><span>Record payment</span><input type="date" name="payment_date" required aria-label="Payment date"><input type="number" name="amount" min="0.01" max="{{ '%.2f'|format(r.total-r.paid) }}" step="0.01" placeholder="Amount (€)" required {% if r.total-r.paid <= 0 %}disabled{% endif %}><select name="method"><option>Bank transfer</option><option>Cash</option><option>Card</option><option>Other</option></select><input name="reference" placeholder="Reference (optional)"><button class="button button-small button-dark" {% if r.total-r.paid <= 0 %}disabled{% endif %}>Add payment</button></form></td></tr>
+{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><div class="empty-icon">▤</div><b>No invoices yet</b><p>An invoice is created automatically when a sales order is placed.</p></div>{% endif %}
+</div>
+{% endblock %}

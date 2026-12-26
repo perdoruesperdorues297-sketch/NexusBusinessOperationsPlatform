@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Order #{{ order.id }}{% endblock %}
+{% block crumb %}SALES ORDERS / #{{ order.id }}{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><div><div class="eyebrow">ORDER DETAIL / {{ order.order_date }}</div><h1>Order #{{ "%04d"|format(order.id) }}<em>.</em></h1><p class="subheading">Customer: {{ order.customer }}{% if order.customer_email %} · {{ order.customer_email }}{% endif %}</p></div><a class="text-link" href="{{ url_for('main.orders') }}">← All orders</a></div>
+<div class="detail-grid">
+<section class="panel"><div class="panel-heading"><div><div class="eyebrow">ORDER CONTENTS</div><h2>Items</h2></div><span class="status status-{{ order.status|lower }}">{{ order.status }}</span></div>
+<div class="table-wrap"><table><thead><tr><th>PRODUCT</th><th>SKU</th><th class="align-right">QTY</th><th class="align-right">UNIT PRICE</th><th class="align-right">TOTAL</th></tr></thead><tbody>{% for item in items %}<tr><td><b>{{ item.product }}</b></td><td class="mono muted">{{ item.sku }}</td><td class="align-right">{{ item.quantity }}</td><td class="align-right">€{{ "%.2f"|format(item.unit_price) }}</td><td class="align-right amount">€{{ "%.2f"|format(item.quantity*item.unit_price) }}</td></tr>{% endfor %}</tbody></table></div>
+<div class="order-total"><span>ORDER TOTAL</span><b>€{{ "{:,.2f}".format(total) }}</b></div>
+<div class="order-total"><span>INVOICE TOTAL</span><b>€{{ "{:,.2f}".format(invoice.total if invoice else 0) }}</b></div>
+</section>
+<aside class="panel detail-side"><div class="eyebrow">WORKFLOW</div><h2>Update status</h2><form method="post" action="{{ url_for('main.order_status',order_id=order.id) }}" class="form-stack compact-stack"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><label>Order status<select name="status">{% for s in ['Pending','Processing','Completed','Cancelled'] %}<option {% if order.status==s %}selected{% endif %}>{{ s }}</option>{% endfor %}</select></label><button class="button button-dark full">Save status</button></form>
+<div class="detail-divider"></div><div class="eyebrow">INVOICE</div>{% if invoice %}<b class="invoice-number">{{ invoice.invoice_number }}</b><p class="panel-intro">Issued {{ invoice.issue_date }}<br>Due {{ invoice.due_date }}</p><span class="status status-{{ invoice.status|lower|replace(' ','-') }}">{{ invoice.status }}</span><div class="balance-line"><span>Paid so far</span><b>€{{ "%.2f"|format(paid) }}</b></div><div class="balance-line"><span>Balance</span><b>€{{ "%.2f"|format(invoice.total-paid) }}</b></div><a class="text-link" href="{{ url_for('main.invoices') }}">Open invoice register →</a>{% else %}<p class="panel-intro">No invoice linked to this order.</p>{% endif %}
+{% if order.notes %}<div class="detail-divider"></div><div class="eyebrow">INTERNAL NOTE</div><p>{{ order.notes }}</p>{% endif %}</aside>
+</div>
+{% endblock %}

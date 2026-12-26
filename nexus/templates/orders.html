@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Sales orders{% endblock %}
+{% block crumb %}SALES ORDERS{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><div><div class="eyebrow">SALES / TRANSACTION REGISTER</div><h1>Sales orders<em>.</em></h1><p class="subheading">Follow customer orders from request through completion.</p></div><a class="button button-dark" href="{{ url_for('main.order_new') }}">New sales order <span>＋</span></a></div>
+<div class="panel"><div class="list-toolbar"><div class="record-count"><b>{{ rows|length }}</b> orders recorded</div><a class="text-link" href="{{ url_for('main.export_orders') }}">Export CSV ↓</a></div>
+{% if rows %}<div class="table-wrap"><table><thead><tr><th>ORDER</th><th>CUSTOMER</th><th>DATE</th><th>STATUS</th><th class="align-right">TOTAL</th><th></th></tr></thead><tbody>
+{% for r in rows %}<tr><td><a class="row-link" href="{{ url_for('main.order_detail',order_id=r.id) }}">#{{ "%04d"|format(r.id) }}</a></td><td>{{ r.customer }}</td><td class="muted">{{ r.order_date }}</td><td><span class="status status-{{ r.status|lower }}">{{ r.status }}</span></td><td class="align-right amount">€{{ "{:,.2f}".format(r.total) }}</td><td class="align-right"><a class="table-action" href="{{ url_for('main.order_detail',order_id=r.id) }}">View ↗</a></td></tr>{% endfor %}
+</tbody></table></div>{% else %}<div class="empty-state"><div class="empty-icon">↗</div><b>No sales orders yet</b><p>Orders connect your customer records, products, inventory and invoicing.</p><a class="text-link" href="{{ url_for('main.order_new') }}">Create your first order →</a></div>{% endif %}
+</div>
+{% endblock %}

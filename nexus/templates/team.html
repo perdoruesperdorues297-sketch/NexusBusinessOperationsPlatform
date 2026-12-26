@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Team access{% endblock %}
+{% block crumb %}TEAM ACCESS{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><div><div class="eyebrow">WORKSPACE / ACCESS CONTROL</div><h1>Team access<em>.</em></h1><p class="subheading">Invite people who need to work in this Nexus workspace.</p></div></div>
+<div class="content-grid">
+<section class="panel"><div class="panel-heading"><div><div class="eyebrow">CURRENT MEMBERS</div><h2>Workspace team</h2></div><span class="count-pill">{{ users|length }}</span></div>
+<div class="team-list">{% for u in users %}<div class="team-row"><div class="avatar">{{ u.name[:1]|upper }}</div><div class="team-person"><b>{{ u.name }}</b><small>{{ u.email }}</small></div><span class="role-pill">{{ u.role|title }}</span></div>{% endfor %}</div></section>
+<section class="panel"><div class="eyebrow">ADD A MEMBER</div><h2>Invite to Nexus</h2><p class="panel-intro">Staff can manage day-to-day records. Administrators can also manage team access.</p>
+<form method="post" class="form-stack"><input type="hidden" name="_csrf_token" value="{{ csrf_token() }}"><label>Full name<input name="name" required></label><label>Email address<input type="email" name="email" required></label><label>Temporary password<input type="password" name="password" minlength="10" required><small>At least 10 characters. Share it securely and ask the member to change it outside this demo workflow.</small></label><label>Role<select name="role"><option value="staff">Staff</option><option value="admin">Administrator</option></select></label><button class="button button-dark full">Add team member <span>→</span></button></form></section>
+</div>
+{% endblock %}

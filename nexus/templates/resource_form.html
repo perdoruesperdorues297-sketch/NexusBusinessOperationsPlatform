@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Edit' if row else 'New' }} {{ label }}{% endblock %}
+{% block crumb %}{{ label|upper }} / {{ 'EDIT' if row else 'NEW' }}{% endblock %}
+{% block content %}
+<div class="page-heading compact-heading"><div><div class="eyebrow">RECORD MANAGEMENT</div><h1>{{ 'Edit record' if row else 'Add record' }}<em>.</em></h1><p class="subheading">Enter the details below. Required fields are marked with an asterisk.</p></div><a class="text-link" href="{{ url_for('main.resource_list',resource=resource) }}">← Back to {{ label|lower }}</a></div>
+<div class="form-panel panel">
+<form method="post" class="record-form">
+<input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+<div class="form-grid">
+{% for key,label,kind,required in fields %}
+<div class="field {% if kind == 'textarea' %}field-full{% endif %}">
+<label for="{{ key }}">{{ label }}{% if required %} <span>*</span>{% endif %}</label>
+{% if kind == 'textarea' %}<textarea id="{{ key }}" name="{{ key }}" rows="3">{{ row[key] if row else '' }}</textarea>
+{% elif kind == 'supplier' %}<select id="{{ key }}" name="{{ key }}"><option value="">No supplier selected</option>{% for supplier in suppliers %}<option value="{{ supplier.id }}" {% if row and row[key] == supplier.id %}selected{% endif %}>{{ supplier.name }}</option>{% endfor %}</select>
+{% else %}<input id="{{ key }}" name="{{ key }}" type="{{ kind }}" {% if kind == 'number' %}step="{{ '0.01' if key in ('unit_price','amount') else '1' }}" min="0"{% endif %} value="{{ row[key] if row and row[key] is not none else '' }}" {% if required %}required{% endif %}>{% endif %}
+</div>
+{% endfor %}
+</div>
+<div class="form-actions"><a class="button button-outline" href="{{ url_for('main.resource_list',resource=resource) }}">Cancel</a><button class="button button-dark">Save record <span>→</span></button></div>
+</form>
+</div>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sign in{% endblock %}
+{% block auth_content %}
+<div class="auth-card">
+  <div class="eyebrow">WORKSPACE ACCESS / 02</div>
+  <h1>Good work<br><em>starts here.</em></h1>
+  <p class="auth-copy">Sign in to review operations, manage records and keep business activity moving.</p>
+  <form method="post" class="form-stack">
+    <input type="hidden" name="_csrf_token" value="{{ csrf_token() }}">
+    <label>Email address<input name="email" type="email" required autocomplete="username" placeholder="you@company.com"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password" placeholder="Your password"></label>
+    <button class="button button-dark full">Sign in <span>→</span></button>
+  </form>
+  <div class="auth-note">Access is limited to invited workspace members.</div>
+</div>
+{% endblock %}
